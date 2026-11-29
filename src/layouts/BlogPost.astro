@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import ArticleSources from '../components/ArticleSources.astro';
 import ArticleSchema from '../components/ArticleSchema.astro';
 import BaseHead from '../components/BaseHead.astro';
 import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
@@ -13,9 +14,21 @@ import { getCategoryForTag } from '../lib/categories';
 
 type Props = CollectionEntry<'blog'>['data'] & { slug?: string; showAuthor?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, tags = [], showAuthor = true } =
+const { title, description, pubDate, updatedDate, heroImage, tags = [], slug, showAuthor = true } =
 	Astro.props;
 const currentPath = Astro.url.pathname;
+const displayTags = tags
+	.map((tag) => {
+		const category = getCategoryForTag(tag);
+		return category
+			? {
+					key: `category:${category.slug}`,
+					label: category.label,
+					href: `/blog/categorie/${category.slug}/`,
+				}
+			: { key: `tag:${tag}`, label: tag };
+	})
+	.filter((tag, index, allTags) => allTags.findIndex((item) => item.key === tag.key) === index);
 ---
 
 <html lang="fr">
@@ -120,7 +133,7 @@ const currentPath = Astro.url.pathname;
 							{
 								updatedDate && (
 									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
+										Mis à jour le <FormattedDate date={updatedDate} />
 									</div>
 								)
 							}
@@ -134,22 +147,18 @@ const currentPath = Astro.url.pathname;
 							)
 						}
 						{
-							tags.length > 0 && (
+							displayTags.length > 0 && (
 								<div class="tags">
-									{tags.map((tag) => {
-										const category = getCategoryForTag(tag);
-										return category ? (
-											<a href={`/blog/categorie/${category.slug}/`}>{category.label}</a>
-										) : (
-											<span>{tag}</span>
-										);
-									})}
+									{displayTags.map((tag) =>
+										tag.href ? <a href={tag.href}>{tag.label}</a> : <span>{tag.label}</span>,
+									)}
 								</div>
 							)
 						}
 						<hr />
 					</div>
 					<slot />
+					{slug && <ArticleSources slug={slug} />}
 					{showAuthor && <EditorialCard />}
 				</div>
 			</article>

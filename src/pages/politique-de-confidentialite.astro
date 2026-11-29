@@ -20,29 +20,30 @@ import { SITE_TITLE } from '../consts';
 
 			<h2>Données collectées</h2>
 			<p>
-				Ce site utilise un outil de mesure d'audience (à préciser : ex. Google Analytics, Plausible)
-				afin de comprendre la fréquentation et d'améliorer le contenu. Aucune donnée personnelle
-				n'est vendue à des tiers.
+				Ce site utilise Google Analytics 4 pour produire des statistiques de fréquentation et
+				améliorer ses contenus. Cet outil n'est chargé qu'après votre accord explicite dans la
+				bannière de consentement. La configuration du site demande également l'anonymisation de
+				l'adresse IP. Aucune donnée personnelle n'est vendue à des tiers.
 			</p>
 
-			<h2>Cookies publicitaires et d'affiliation</h2>
+			<h2>Votre choix concernant la mesure d'audience</h2>
 			<p>
-				Ce site affiche des publicités via Google AdSense et utilise des liens d'affiliation
-				(notamment Amazon). Ces partenaires peuvent déposer des cookies ou technologies similaires
-				sur votre terminal afin de :
+				Lors de votre première visite, vous pouvez accepter ou refuser Google Analytics. Avant une
+				acceptation, aucun script Google Analytics n'est chargé par le site. Votre choix est mémorisé
+				dans le stockage local de votre navigateur sous la clé <code>cookie-consent</code> afin de ne
+				pas vous redemander votre préférence à chaque page.
 			</p>
 			<ul>
-				<li>Mesurer la performance des campagnes publicitaires ;</li>
-				<li>Vous proposer des publicités personnalisées selon votre navigation ;</li>
-				<li>Suivre les ventes réalisées via un lien affilié (attribution de commission).</li>
+				<li>Si vous refusez, Google Analytics reste désactivé.</li>
+				<li>Si vous acceptez, des traceurs de mesure d'audience peuvent être déposés par Google.</li>
+				<li>Vous pouvez réinitialiser votre choix en supprimant les données du site dans votre navigateur.</li>
 			</ul>
+
+			<h2>Publicité et affiliation</h2>
 			<p>
-				<em
-					>À compléter avant mise en ligne : intégrer une bannière de consentement aux cookies
-					(CMP) conforme au RGPD/ePrivacy avant tout dépôt de cookie non essentiel — par exemple
-					via Axeptio, Didomi, ou Cookiebot — car AdSense exige un recueil de consentement valide
-					pour les utilisateurs situés dans l'Espace économique européen.</em
-				>
+				Le site n'active actuellement ni Google AdSense ni programme d'affiliation. Si l'un de ces
+				services est activé ultérieurement, cette politique sera mise à jour avant son utilisation
+				et le consentement nécessaire sera demandé avant tout traceur non essentiel.
 			</p>
 
 			<h2>Vos droits</h2>
@@ -52,16 +53,20 @@ import { SITE_TITLE } from '../consts';
 				<a href="/contact">contact</a>.
 			</p>
 
-			<h2>Publicité Google</h2>
+			<h2>Destinataire et durée de conservation</h2>
 			<p>
-				Google utilise des cookies publicitaires pour diffuser des annonces sur ce site. Vous
-				pouvez désactiver la publicité personnalisée en consultant les{' '}
+				En cas d'acceptation, Google agit comme destinataire des données de mesure d'audience selon
+				sa propre politique. Pour en savoir plus, consultez la{' '}
 				<a
-					href="https://adssettings.google.com/"
+					href="https://policies.google.com/privacy"
 					target="_blank"
-					rel="noopener">paramètres des annonces Google</a
+					rel="noopener">politique de confidentialité de Google</a
 				>.
+				La préférence enregistrée dans votre navigateur est conservée jusqu'à ce que vous supprimiez
+				les données locales du site.
 			</p>
+
+			<p class="updated">Dernière mise à jour : 29 novembre 2026.</p>
 		</main>
 		<Footer />
 	</body>
@@ -74,5 +79,10 @@ import { SITE_TITLE } from '../consts';
 		margin: 2em auto;
 		padding: 1em;
 		color: rgb(var(--gray-dark));
+	}
+	.updated {
+		margin-top: 2.5em;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
 	}
 </style>
