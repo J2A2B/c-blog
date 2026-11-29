@@ -4,6 +4,7 @@
 export const SITE_TITLE = 'Chat d’Appartement';
 export const SITE_DESCRIPTION =
 	'Conseils, guides et bons plans pour bien vivre avec un chat en appartement : alimentation, enrichissement, santé et matériel testé.';
+export const SITE_LOGO_PATH = '/logo-chat-appartement.png';
 
 export const AUTHOR_NAME = "Rédaction de Chat d'Appartement";
 export const AUTHOR_BYLINE = "la rédaction de Chat d'Appartement";

@@ -2,7 +2,7 @@
 // Données structurées Schema.org (JSON-LD) de type WebSite, à placer une fois sur la
 // homepage. Identifie le site auprès de Google comme une entité cohérente.
 // Voir https://schema.org/WebSite
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_LOGO_PATH, SITE_TITLE } from '../consts';
 
 const schema = {
 	'@context': 'https://schema.org',
@@ -10,6 +10,16 @@ const schema = {
 	name: SITE_TITLE,
 	description: SITE_DESCRIPTION,
 	url: Astro.site?.toString(),
+	publisher: {
+		'@type': 'Organization',
+		name: SITE_TITLE,
+		logo: {
+			'@type': 'ImageObject',
+			url: new URL(SITE_LOGO_PATH, Astro.site).toString(),
+			width: 512,
+			height: 512,
+		},
+	},
 };
 ---
 
