@@ -9,6 +9,7 @@ import EditorialCard from '../components/EditorialCard.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
 import { AUTHOR_BYLINE, AUTHOR_PATH, SITE_TITLE } from '../consts';
 import { getCategoryForTag } from '../lib/categories';
 
@@ -124,7 +125,18 @@ const displayTags = tags
 		<main>
 			<article>
 				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt={title} />}
+					{
+						heroImage && (
+							<Image
+								width={1020}
+								height={510}
+								src={heroImage}
+								alt={title}
+								loading="eager"
+								fetchpriority="high"
+							/>
+						)
+					}
 				</div>
 				<div class="prose">
 					<div class="title">
@@ -158,6 +170,7 @@ const displayTags = tags
 						<hr />
 					</div>
 					<slot />
+					{slug && <RelatedArticles slug={slug} />}
 					{slug && <ArticleSources slug={slug} />}
 					{showAuthor && <EditorialCard />}
 				</div>

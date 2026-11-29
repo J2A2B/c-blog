@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import { RELATED_ARTICLE_IDS } from '../data/relatedArticles';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const relatedIds = RELATED_ARTICLE_IDS[slug] ?? [];
+const publishedPosts = await getCollection('blog', ({ data }) => !data.draft);
+const postsById = new Map(publishedPosts.map((post) => [post.id, post]));
+const relatedPosts = relatedIds
+	.map((id) => postsById.get(id))
+	.filter((post) => post !== undefined);
+---
+
+{
+	relatedPosts.length > 0 && (
+		<aside class="related-articles" aria-labelledby="related-articles-title">
+			<h2 id="related-articles-title">À lire aussi</h2>
+			<ul>
+				{relatedPosts.map((post) => (
+					<li>
+						<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+						<p>{post.data.description}</p>
+					</li>
+				))}
+			</ul>
+		</aside>
+	)
+}
+
+<style>
+	.related-articles {
+		margin-top: 2.5rem;
+		padding: 1.25rem;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 12px;
+		background: white;
+	}
+	.related-articles h2 {
+		margin-bottom: 1rem;
+		font-size: 1.4rem;
+	}
+	.related-articles ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+	.related-articles li + li {
+		margin-top: 1rem;
+	}
+	.related-articles a {
+		font-weight: 700;
+	}
+	.related-articles p {
+		margin: 0.2rem 0 0;
+		color: rgb(var(--gray));
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+</style>

@@ -124,6 +124,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 						alt="Chaton confortablement installé sur un canapé en appartement"
 						width={1200}
 						height={420}
+						loading="eager"
+						fetchpriority="high"
 					/>
 				</div>
 				<div class="hero-text">

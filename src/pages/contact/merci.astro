@@ -1,0 +1,51 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Message envoyé — ${SITE_TITLE}`}
+			description="Confirmation d'envoi du formulaire de contact de Chat d'Appartement."
+		/>
+		<meta name="robots" content="noindex,follow" />
+	</head>
+	<body>
+		<Header />
+		<main class="confirmation">
+			<p class="kicker">Message envoyé</p>
+			<h1>Merci pour ton message</h1>
+			<p>La demande a bien été transmise à la rédaction de Chat d'Appartement.</p>
+			<a class="button-link" href="/">Retourner à l'accueil</a>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.confirmation {
+		width: 680px;
+		text-align: center;
+	}
+	.kicker {
+		margin-bottom: 0.25rem;
+		color: var(--accent-dark);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.button-link {
+		display: inline-block;
+		margin-top: 1rem;
+		padding: 0.65rem 1rem;
+		border-radius: 6px;
+		background: var(--accent);
+		color: white;
+		font-weight: 700;
+		text-decoration: none;
+	}
+</style>
