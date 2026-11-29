@@ -5,6 +5,20 @@ export interface ArticleSource {
 }
 
 export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
+	'amenager-coin-chat-petit-appartement': [
+		{ title: 'Your Cat’s Environmental Needs', organization: 'Feline Veterinary Medical Association', url: 'https://catvets.com/wp-content/uploads/2026/02/FelineVMA-Environmental-Needs-2026-PrintFormat.pdf' },
+		{ title: 'Indoor/Outdoor Lifestyle Position Statement', organization: 'Feline Veterinary Medical Association', url: 'https://catvets.com/resource/2024-indoor-outdoor-lifestyle-position-statement/' },
+	],
+	'chat-appartement-copropriete-reglementation': [
+		{ title: 'Article 10 de la loi du 9 juillet 1970', organization: 'Légifrance', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025576932' },
+		{ title: 'Article 1243 du Code civil : responsabilité du fait des animaux', organization: 'Légifrance', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041553' },
+		{ title: 'Article 1253 du Code civil : troubles anormaux du voisinage', organization: 'Légifrance', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000049419511/' },
+		{ title: 'Cour de cassation, 3e chambre civile, 13 octobre 1981', organization: 'Légifrance', url: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT000007008313' },
+	],
+	'chat-miaule-nuit-appartement-causes-solutions': [
+		{ title: 'Cognitive Dysfunction', organization: 'Cornell Feline Health Center', url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/cognitive-dysfunction' },
+		{ title: 'Hyperthyroidism in Cats', organization: 'Cornell Feline Health Center', url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hyperthyroidism-cats' },
+	],
 	'chat-appartement-canicule': [
 		{ title: 'Canicule : recommandations pour protéger les animaux', organization: 'Anses', url: 'https://www.anses.fr/system/files/ANSES-Ft-CaniculeRecos.pdf' },
 		{ title: 'Keeping your cat safe at home', organization: 'Cats Protection', url: 'https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/keeping-your-cat-safe' },
