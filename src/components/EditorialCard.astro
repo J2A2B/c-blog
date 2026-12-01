@@ -1,9 +1,11 @@
 ---
-import { AUTHOR_BIO, AUTHOR_NAME, AUTHOR_PATH, AUTHOR_ROLE } from '../consts';
+import { AUTHOR_BIO, AUTHOR_NAME, AUTHOR_PATH, AUTHOR_ROLE, SITE_LOGO_PATH } from '../consts';
 ---
 
 <aside class="editorial-card" aria-labelledby="editorial-card-title">
-	<div class="editorial-avatar" aria-hidden="true">CA</div>
+	<div class="editorial-avatar" aria-hidden="true">
+		<img src={SITE_LOGO_PATH} alt="" width="64" height="64" loading="lazy" />
+	</div>
 	<div class="editorial-content">
 		<p class="editorial-label">À propos de la rédaction</p>
 		<h2 id="editorial-card-title">
@@ -34,11 +36,14 @@ import { AUTHOR_BIO, AUTHOR_NAME, AUTHOR_PATH, AUTHOR_ROLE } from '../consts';
 		width: 4rem;
 		height: 4rem;
 		place-items: center;
-		border-radius: 50%;
-		background: var(--accent-dark);
-		color: white;
-		font-weight: 700;
-		letter-spacing: 0.04em;
+		border-radius: 12px;
+		background: rgba(35, 55, 255, 8%);
+	}
+	.editorial-avatar img {
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: 0;
+		object-fit: contain;
 	}
 	.editorial-content p {
 		margin: 0;

@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BlogIndex from '../../../layouts/BlogIndex.astro';
+import { getPublishedPosts, POSTS_PER_PAGE } from '../../../lib/blog';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+	allPosts: CollectionEntry<'blog'>[];
+	currentPage: number;
+	totalPages: number;
+}
+
+export async function getStaticPaths() {
+	const allPosts = await getPublishedPosts();
+	const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+
+	return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, index) => {
+		const currentPage = index + 2;
+		const start = (currentPage - 1) * POSTS_PER_PAGE;
+
+		return {
+			params: { page: String(currentPage) },
+			props: {
+				posts: allPosts.slice(start, start + POSTS_PER_PAGE),
+				allPosts,
+				currentPage,
+				totalPages,
+			},
+		};
+	});
+}
+
+const { posts, allPosts, currentPage, totalPages } = Astro.props;
+---
+
+<BlogIndex
+	posts={posts}
+	allPosts={allPosts}
+	currentPage={currentPage}
+	totalPages={totalPages}
+/>

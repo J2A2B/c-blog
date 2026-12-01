@@ -3,7 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR_NAME, AUTHOR_PATH, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { AUTHOR_NAME, AUTHOR_PATH, SITE_DESCRIPTION, SITE_LOGO_PATH, SITE_TITLE } from '../consts';
 
 const canonicalURL = new URL(AUTHOR_PATH, Astro.site);
 const editorialSchema = {
@@ -16,6 +16,7 @@ const editorialSchema = {
 		'@type': 'Organization',
 		name: AUTHOR_NAME,
 		url: canonicalURL.toString(),
+		logo: new URL(SITE_LOGO_PATH, Astro.site).toString(),
 	},
 };
 ---
@@ -55,12 +56,14 @@ const editorialSchema = {
 				width: 7rem;
 				height: 7rem;
 				place-items: center;
-				border-radius: 50%;
-				background: var(--accent-dark);
-				color: white;
-				font-size: 2rem;
-				font-weight: 700;
-				letter-spacing: 0.04em;
+				border-radius: 16px;
+				background: rgba(35, 55, 255, 8%);
+			}
+			.editorial-avatar img {
+				width: 5.75rem;
+				height: 5.75rem;
+				border-radius: 0;
+				object-fit: contain;
 			}
 			.kicker {
 				margin: 0 0 0.25rem;
@@ -115,7 +118,10 @@ const editorialSchema = {
 				.editorial-avatar {
 					width: 5rem;
 					height: 5rem;
-					font-size: 1.4rem;
+				}
+				.editorial-avatar img {
+					width: 4rem;
+					height: 4rem;
 				}
 			}
 		</style>
@@ -124,7 +130,9 @@ const editorialSchema = {
 		<Header />
 		<main class="editorial-page">
 			<header class="editorial-header">
-				<div class="editorial-avatar" aria-hidden="true">CA</div>
+				<div class="editorial-avatar" aria-hidden="true">
+					<img src={SITE_LOGO_PATH} alt="" width="112" height="112" loading="lazy" />
+				</div>
 				<div>
 					<p class="kicker">Transparence</p>
 					<h1>Notre méthode éditoriale</h1>

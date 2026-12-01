@@ -1,4 +1,5 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { RELATED_ARTICLE_IDS } from '../data/relatedArticles';
 
@@ -10,9 +11,28 @@ const { slug } = Astro.props;
 const relatedIds = RELATED_ARTICLE_IDS[slug] ?? [];
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft);
 const postsById = new Map(publishedPosts.map((post) => [post.id, post]));
-const relatedPosts = relatedIds
+const currentPost = postsById.get(slug);
+const relatedPosts: CollectionEntry<'blog'>[] = relatedIds
 	.map((id) => postsById.get(id))
-	.filter((post) => post !== undefined);
+	.filter((post): post is CollectionEntry<'blog'> => post !== undefined);
+
+if (currentPost && relatedPosts.length < 3) {
+	const usedIds = new Set([slug, ...relatedPosts.map((post) => post.id)]);
+	const fallbackPosts = publishedPosts
+		.filter((post) => !usedIds.has(post.id))
+		.map((post) => ({
+			post,
+			sharedTags: post.data.tags.filter((tag) => currentPost.data.tags.includes(tag)).length,
+		}))
+		.filter(({ sharedTags }) => sharedTags > 0)
+		.sort(
+			(a, b) =>
+				b.sharedTags - a.sharedTags || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf(),
+		)
+		.map(({ post }) => post);
+
+	relatedPosts.push(...fallbackPosts.slice(0, 3 - relatedPosts.length));
+}
 ---
 
 {

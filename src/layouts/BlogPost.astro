@@ -13,11 +13,31 @@ import RelatedArticles from '../components/RelatedArticles.astro';
 import { AUTHOR_BYLINE, AUTHOR_PATH, SITE_TITLE } from '../consts';
 import { getCategoryForTag } from '../lib/categories';
 
-type Props = CollectionEntry<'blog'>['data'] & { slug?: string; showAuthor?: boolean };
+interface TocHeading {
+	depth: number;
+	slug: string;
+	text: string;
+}
 
-const { title, description, pubDate, updatedDate, heroImage, tags = [], slug, showAuthor = true } =
-	Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & {
+	slug?: string;
+	showAuthor?: boolean;
+	headings?: TocHeading[];
+};
+
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	tags = [],
+	slug,
+	showAuthor = true,
+	headings = [],
+} = Astro.props;
 const currentPath = Astro.url.pathname;
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const displayTags = tags
 	.map((tag) => {
 		const category = getCategoryForTag(tag);
@@ -34,7 +54,12 @@ const displayTags = tags
 
 <html lang="fr">
 	<head>
-		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} image={heroImage} />
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={description}
+			image={heroImage}
+			imageAlt={title}
+		/>
 		<ArticleSchema
 			title={title}
 			description={description}
@@ -96,6 +121,38 @@ const displayTags = tags
 				font-weight: 700;
 				text-decoration: none;
 			}
+			.visible-breadcrumb {
+				margin-bottom: 1.25rem;
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+			}
+			.visible-breadcrumb a {
+				color: rgb(var(--gray));
+			}
+			.visible-breadcrumb span {
+				padding: 0 0.4rem;
+			}
+			.table-of-contents {
+				margin: 0 0 2rem;
+				padding: 1rem 1.25rem;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: white;
+			}
+			.table-of-contents p {
+				margin: 0 0 0.5rem;
+				font-weight: 700;
+			}
+			.table-of-contents ul {
+				margin: 0;
+				padding-left: 1.25rem;
+			}
+			.table-of-contents li + li {
+				margin-top: 0.25rem;
+			}
+			.table-of-contents .depth-3 {
+				margin-left: 1rem;
+			}
 			.tags {
 				display: flex;
 				flex-wrap: wrap;
@@ -139,6 +196,13 @@ const displayTags = tags
 					}
 				</div>
 				<div class="prose">
+					{
+						slug && (
+							<nav class="visible-breadcrumb" aria-label="Fil d'Ariane">
+								<a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a>
+							</nav>
+						)
+					}
 					<div class="title">
 						<div class="date">
 							<FormattedDate date={pubDate} />
@@ -169,6 +233,20 @@ const displayTags = tags
 						}
 						<hr />
 					</div>
+					{
+						tocHeadings.length >= 3 && (
+							<nav class="table-of-contents" aria-label="Sommaire de l'article">
+								<p>Dans cet article</p>
+								<ul>
+									{tocHeadings.map((heading) => (
+										<li class={`depth-${heading.depth}`}>
+											<a href={`#${heading.slug}`}>{heading.text}</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)
+					}
 					<slot />
 					{slug && <RelatedArticles slug={slug} />}
 					{slug && <ArticleSources slug={slug} />}
