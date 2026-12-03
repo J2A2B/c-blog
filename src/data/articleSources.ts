@@ -95,4 +95,12 @@ export const ARTICLE_SOURCES: Record<string, ArticleSource[]> = {
 		{ title: 'Hydration', organization: 'Cornell Feline Health Center', url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hydration' },
 		{ title: 'Encouraging your cat to drink', organization: 'International Cat Care', url: 'https://icatcare.org/resources/cat-carer-guide-encouraging-your-cat-to-drink.pdf' },
 	],
+	'ou-placer-litiere-chat-appartement': [
+		{ title: 'Your Cat’s Environmental Needs', organization: 'Feline Veterinary Medical Association', url: 'https://catvets.com/wp-content/uploads/2026/02/FelineVMA-Environmental-Needs-2026-PrintFormat.pdf' },
+		{ title: 'Feline practice guidelines, dont l’élimination hors litière', organization: 'Feline Veterinary Medical Association', url: 'https://catvets.com/clinical-resources/practice-guidelines/' },
+	],
+	'accueillir-chaton-appartement-premiers-jours': [
+		{ title: 'Your Cat’s Environmental Needs', organization: 'Feline Veterinary Medical Association', url: 'https://catvets.com/wp-content/uploads/2026/02/FelineVMA-Environmental-Needs-2026-PrintFormat.pdf' },
+		{ title: 'Keeping your cat safe at home', organization: 'Cats Protection', url: 'https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/keeping-your-cat-safe' },
+	],
 };
