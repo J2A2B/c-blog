@@ -1,0 +1,486 @@
+---
+import { Image } from 'astro:assets';
+import ArticleSchema from '../../components/ArticleSchema.astro';
+import BaseHead from '../../components/BaseHead.astro';
+import BreadcrumbSchema from '../../components/BreadcrumbSchema.astro';
+import EditorialCard from '../../components/EditorialCard.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import heroImage from '../../assets/blog-ou-placer-litiere-chat.jpg';
+
+const title = 'Litière en appartement : guide complet pour bien choisir';
+const description =
+	'Où placer la litière, quel bac et quel substrat choisir, comment limiter les odeurs et réagir en cas d’accident : le guide complet pour un appartement.';
+const publicationDate = new Date('2026-12-03');
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={title}
+			description={description}
+			image={heroImage}
+			imageAlt="Chat près de son bac à litière dans un appartement"
+		/>
+		<ArticleSchema
+			title={title}
+			description={description}
+			pubDate={publicationDate}
+			updatedDate={publicationDate}
+			image={heroImage}
+		/>
+		<BreadcrumbSchema
+			items={[
+				{ name: 'Accueil', path: '/' },
+				{ name: 'Litière en appartement', path: '/guides/litiere-chat-appartement/' },
+			]}
+		/>
+		<style>
+			main {
+				width: 860px;
+			}
+			.guide-header {
+				max-width: 760px;
+				margin: 0 auto 2rem;
+			}
+			.breadcrumb {
+				margin: 0 0 1rem;
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+			}
+			.breadcrumb a {
+				color: inherit;
+			}
+			.eyebrow {
+				margin: 0 0 0.5rem;
+				color: rgb(var(--accent-dark));
+				font-size: 0.85rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+			h1 {
+				margin-bottom: 1rem;
+				font-size: clamp(2.2rem, 6vw, 3.6rem);
+			}
+			.lead {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+				font-size: 1.15rem;
+				line-height: 1.6;
+			}
+			.updated {
+				margin: 1rem 0 0;
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+			}
+			.hero {
+				display: block;
+				width: 100%;
+				aspect-ratio: 16 / 8;
+				margin: 0 0 2rem;
+				border-radius: 16px;
+				object-fit: cover;
+				box-shadow: 0 10px 30px rgba(var(--black), 12%);
+			}
+			.quick-answer {
+				margin: 0 0 2.5rem;
+				padding: 1.5rem;
+				border-left: 5px solid var(--accent);
+				border-radius: 0 12px 12px 0;
+				background: white;
+				box-shadow: 0 6px 20px rgba(var(--black), 7%);
+			}
+			.quick-answer h2 {
+				margin-top: 0;
+				font-size: 1.35rem;
+			}
+			.quick-answer ul {
+				margin-bottom: 0;
+			}
+			.toc {
+				margin: 0 0 3rem;
+				padding: 1.25rem 1.5rem;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: rgba(255, 255, 255, 65%);
+			}
+			.toc h2 {
+				font-size: 1.25rem;
+			}
+			.toc ol {
+				margin-bottom: 0;
+				columns: 2;
+				column-gap: 2rem;
+			}
+			.toc li {
+				break-inside: avoid;
+				margin-bottom: 0.35rem;
+			}
+			.guide-content {
+				max-width: 760px;
+				margin: auto;
+			}
+			.guide-content > section {
+				scroll-margin-top: 1rem;
+				margin: 0 0 3.25rem;
+			}
+			.guide-content h2 {
+				padding-top: 0.25rem;
+			}
+			.decision-grid,
+			.article-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+			}
+			.decision-card,
+			.article-card {
+				padding: 1.15rem;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				background: white;
+			}
+			.decision-card h3,
+			.article-card h3 {
+				margin: 0 0 0.45rem;
+				font-size: 1.15rem;
+			}
+			.decision-card p,
+			.article-card p {
+				margin: 0;
+				font-size: 0.95rem;
+				line-height: 1.5;
+			}
+			.article-card a {
+				font-weight: 700;
+				text-decoration: none;
+			}
+			.article-card a:hover {
+				text-decoration: underline;
+			}
+			.callout {
+				padding: 1.25rem;
+				border-radius: 12px;
+				background: rgba(35, 55, 255, 7%);
+			}
+			.warning {
+				padding: 1.25rem;
+				border: 1px solid #efb44b;
+				border-radius: 12px;
+				background: #fff8e9;
+			}
+			.warning strong {
+				color: #6b4100;
+			}
+			.routine th:first-child,
+			.routine td:first-child {
+				white-space: nowrap;
+			}
+			.sources {
+				padding-top: 2rem;
+				border-top: 1px solid rgb(var(--gray-light));
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+			}
+			.sources h2 {
+				font-size: 1.25rem;
+			}
+			@media (max-width: 720px) {
+				.toc ol {
+					columns: 1;
+				}
+				.decision-grid,
+				.article-grid {
+					grid-template-columns: 1fr;
+				}
+				.routine th:first-child,
+				.routine td:first-child {
+					white-space: normal;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="guide-header">
+				<p class="breadcrumb"><a href="/">Accueil</a> · Guides · Litière</p>
+				<p class="eyebrow">Guide pratique</p>
+				<h1>Litière en appartement : bien choisir, placer et entretenir le bac</h1>
+				<p class="lead">
+					Dans un petit logement, le bac doit rester acceptable pour le chat sans envahir le
+					quotidien des humains. Ce guide rassemble les décisions importantes : emplacement,
+					format du bac, substrat, odeurs, entretien et accidents.
+				</p>
+				<p class="updated">Mis à jour le 3 décembre 2026 · Lecture : environ 9 minutes</p>
+			</header>
+
+			<Image
+				class="hero"
+				src={heroImage}
+				width={1200}
+				height={600}
+				alt="Chat marchant devant un bac à litière dans une pièce claire"
+				loading="eager"
+				fetchpriority="high"
+			/>
+
+			<div class="guide-content">
+				<aside class="quick-answer" aria-labelledby="reponse-courte">
+					<h2 id="reponse-courte">La réponse courte</h2>
+					<ul>
+						<li>Choisis un grand bac facile d'accès, dans un endroit calme et disponible en permanence.</li>
+						<li>Commence avec une litière non parfumée, peu poussiéreuse et proche de la texture déjà acceptée.</li>
+						<li>Retire les selles et les zones souillées chaque jour : le couvercle et le parfum ne remplacent pas l'entretien.</li>
+						<li>Avec plusieurs chats, répartis les bacs à différents endroits pour éviter qu'un seul passage puisse être bloqué.</li>
+						<li>Un changement soudain des habitudes urinaires justifie un avis vétérinaire.</li>
+					</ul>
+				</aside>
+
+				<nav class="toc" aria-labelledby="sommaire">
+					<h2 id="sommaire">Dans ce guide</h2>
+					<ol>
+						<li><a href="#priorites">Les priorités</a></li>
+						<li><a href="#emplacement">Choisir l'emplacement</a></li>
+						<li><a href="#bac">Choisir le bac</a></li>
+						<li><a href="#substrat">Choisir la litière</a></li>
+						<li><a href="#odeurs">Limiter odeurs et grains</a></li>
+						<li><a href="#plusieurs-chats">Plusieurs chats</a></li>
+						<li><a href="#accidents">Réagir aux accidents</a></li>
+						<li><a href="#routine">Routine d'entretien</a></li>
+					</ol>
+				</nav>
+
+				<section id="priorites">
+					<h2>Les quatre priorités avant d'acheter</h2>
+					<p>
+						Une litière efficace n'est pas nécessairement la plus chère ni la plus discrète. Le
+						bon ensemble est celui que le chat utilise sans hésiter et que tu peux entretenir sans
+						contrainte excessive. Pour éviter les achats successifs, décide dans cet ordre :
+					</p>
+					<div class="decision-grid">
+						<div class="decision-card">
+							<h3>Un accès rassurant</h3>
+							<p>Le lieu doit être calme, stable, ouvert jour et nuit et permettre une sortie facile.</p>
+						</div>
+						<div class="decision-card">
+							<h3>Un bac assez grand</h3>
+							<p>Le chat doit pouvoir entrer, se retourner, gratter et adopter sa posture sans être coincé.</p>
+						</div>
+						<div class="decision-card">
+							<h3>Une texture acceptée</h3>
+							<p>Un grain fin et non parfumé constitue souvent un bon départ, mais la préférence individuelle prime.</p>
+						</div>
+						<div class="decision-card">
+							<h3>Une routine réaliste</h3>
+							<p>Le produit doit être facile à stocker, à retirer et à renouveler dans ton appartement.</p>
+						</div>
+					</div>
+				</section>
+
+				<section id="emplacement">
+					<h2>Où placer la litière dans l'appartement ?</h2>
+					<p>
+						La salle de bain, les toilettes ou un coin ventilé peuvent convenir, à condition que la
+						porte ne risque pas de rester fermée. Évite la proximité immédiate des gamelles, d'une
+						machine qui peut démarrer brutalement et d'un passage où le chat serait régulièrement
+						surpris.
+					</p>
+					<p>
+						Dans un studio, il n'existe pas toujours de pièce idéale. Quelques mètres, un retour de
+						mur ou un meuble ouvert peuvent déjà séparer visuellement le bac du coin repas. Ne
+						sacrifie toutefois ni la taille du bac ni son aération pour le faire disparaître.
+					</p>
+					<p class="callout">
+						Besoin de comparer les pièces et les contraintes ? Consulte notre guide détaillé :
+						<a href="/blog/ou-placer-litiere-chat-appartement/">où placer la litière dans un appartement</a>.
+					</p>
+				</section>
+
+				<section id="bac">
+					<h2>Bac ouvert ou maison de toilette ?</h2>
+					<p>
+						Un bac ouvert facilite l'observation, l'aération et la sortie. Une maison de toilette
+						cache le contenu et retient une partie des projections, mais peut concentrer les odeurs
+						à l'intérieur. Le couvercle est donc un choix de confort et de préférence, pas une
+						solution automatique contre les odeurs.
+					</p>
+					<ul>
+						<li><strong>Chaton ou chat senior :</strong> prévois une entrée assez basse.</li>
+						<li><strong>Grand chat :</strong> privilégie le volume intérieur plutôt que l'encombrement extérieur annoncé.</li>
+						<li><strong>Chat sensible :</strong> retire d'abord la porte battante d'une maison de toilette.</li>
+						<li><strong>Chat qui projette beaucoup :</strong> teste un bac ouvert à bords hauts, sans bloquer l'accès.</li>
+					</ul>
+					<p>
+						Si tu hésites, propose deux bacs comparables avec le même substrat. Le choix répété du
+						chat est plus instructif qu'une règle générale. Modifie un seul paramètre à la fois :
+						sinon, il sera impossible de savoir si le refus vient du bac, du produit ou du lieu.
+					</p>
+				</section>
+
+				<section id="substrat">
+					<h2>Quel type de litière choisir ?</h2>
+					<p>
+						L'agglomération, la poussière, le poids du sac et la dispersion des grains comptent
+						autant que le prix affiché. Compare le coût sur plusieurs semaines plutôt que le prix
+						du paquet : un produit moins cher peut devoir être renouvelé beaucoup plus souvent.
+					</p>
+					<table>
+						<thead>
+							<tr>
+								<th>Type</th>
+								<th>Atout en appartement</th>
+								<th>Point à vérifier</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Agglomérante minérale</td>
+								<td>Retrait précis des zones souillées</td>
+								<td>Poids, poussière et solidité des blocs</td>
+							</tr>
+							<tr>
+								<td>Agglomérante végétale</td>
+								<td>Sac souvent plus léger à transporter</td>
+								<td>Texture, dispersion et consignes d'élimination</td>
+							</tr>
+							<tr>
+								<td>Silice</td>
+								<td>Bonne absorption de l'humidité</td>
+								<td>Bruit et confort des cristaux sous les pattes</td>
+							</tr>
+							<tr>
+								<td>Granulés de bois</td>
+								<td>Peu de poussière et stockage simple</td>
+								<td>Granulométrie et bac adapté à la sciure</td>
+							</tr>
+						</tbody>
+					</table>
+					<p>
+						Pour changer de produit, conserve si possible un bac avec l'ancienne litière et propose
+						le nouveau à côté. À défaut, effectue une transition progressive. Notre
+						<a href="/blog/meilleure-litiere-anti-odeurs-appartement/">comparatif des litières anti-odeurs</a>
+						détaille les différentes matières et leurs compromis.
+					</p>
+				</section>
+
+				<section id="odeurs">
+					<h2>Comment limiter les odeurs et les grains ?</h2>
+					<p>
+						Le contrôle des odeurs commence par le retrait quotidien des déjections. Un parfum
+						puissant peut être désagréable pour le chat sans rendre le bac plus propre. Aère la
+						pièce, maintiens une quantité régulière de substrat et lave le bac avec un produit doux,
+						bien rincé, en suivant aussi les consignes du fabricant.
+					</p>
+					<p>
+						Pour les grains, place un tapis stable sur le trajet réellement emprunté par le chat.
+						Un petit tapis devant l'entrée ne sert à rien si l'animal saute directement au-delà.
+						Aspire ou vide le tapis régulièrement et laisse-le sécher complètement après lavage.
+					</p>
+					<p>
+						Retrouve aussi notre <a href="/blog/nettoyer-desodoriser-appartement-avec-chat/">routine pour nettoyer et désodoriser un appartement avec un chat</a>, notamment pour choisir les produits ménagers avec prudence.
+					</p>
+				</section>
+
+				<section id="plusieurs-chats">
+					<h2>Un ou plusieurs chats : combien de bacs prévoir ?</h2>
+					<p>
+						La recommandation pratique la plus courante est un bac par chat, plus un bac
+						supplémentaire, répartis dans plusieurs endroits. Deux bacs alignés côte à côte ne
+						donnent pas le même choix que deux zones séparées : un autre chat peut contrôler le
+						passage vers les deux à la fois.
+					</p>
+					<p>
+						Dans un petit logement, cette organisation n'est pas toujours possible. Commence par
+						éloigner au maximum les bacs disponibles, garde leurs accès dégagés et augmente la
+						fréquence d'entretien. Observe surtout les interactions : hésitation à approcher,
+						attente devant le bac ou poursuite à la sortie peuvent révéler un problème d'accès.
+					</p>
+				</section>
+
+				<section id="accidents">
+					<h2>Que faire si le chat urine hors de la litière ?</h2>
+					<p>
+						Ne punis pas le chat. Vérifie ce qui a changé : produit, emplacement, propreté, accès,
+						travaux, nouvel animal ou conflit autour du bac. Nettoie la zone souillée avec un produit
+						adapté et cherche la cause plutôt que de masquer uniquement l'odeur.
+					</p>
+					<div class="warning">
+						<strong>À ne pas attendre :</strong> des efforts répétés pour uriner, des passages très
+						fréquents, des miaulements, du sang ou très peu d'urine nécessitent un avis vétérinaire
+						rapide. L'impossibilité d'uriner est une urgence, particulièrement chez le chat mâle.
+					</div>
+					<p>
+						Notre dossier <a href="/blog/chat-urine-hors-litiere-causes-solutions/">chat qui urine hors de la litière</a>
+						aide à distinguer les premières pistes médicales, environnementales et comportementales.
+					</p>
+				</section>
+
+				<section id="routine">
+					<h2>Une routine simple pour garder le bac acceptable</h2>
+					<table class="routine">
+						<thead>
+							<tr>
+								<th>Rythme</th>
+								<th>À faire</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Chaque jour</td>
+								<td>Retirer selles et zones souillées, vérifier l'accès et observer les habitudes.</td>
+							</tr>
+							<tr>
+								<td>Régulièrement</td>
+								<td>Compléter le niveau, vider ou aspirer le tapis et nettoyer les projections.</td>
+							</tr>
+							<tr>
+								<td>Au renouvellement</td>
+								<td>Laver le bac avec un produit doux, rincer si nécessaire et sécher complètement.</td>
+							</tr>
+							<tr>
+								<td>À chaque changement</td>
+								<td>Modifier un seul paramètre et surveiller l'acceptation pendant plusieurs jours.</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+
+				<section aria-labelledby="articles-litiere">
+					<h2 id="articles-litiere">Approfondir chaque question</h2>
+					<div class="article-grid">
+						<article class="article-card">
+							<h3><a href="/blog/ou-placer-litiere-chat-appartement/">Trouver le bon emplacement</a></h3>
+							<p>Salle de bain, toilettes ou studio : les critères et les endroits à éviter.</p>
+						</article>
+						<article class="article-card">
+							<h3><a href="/blog/meilleure-litiere-anti-odeurs-appartement/">Choisir le substrat</a></h3>
+							<p>Agglomérante, végétale, silice ou granulés : avantages et compromis.</p>
+						</article>
+						<article class="article-card">
+							<h3><a href="/blog/chat-urine-hors-litiere-causes-solutions/">Comprendre les accidents</a></h3>
+							<p>Les causes médicales, environnementales et comportementales à examiner.</p>
+						</article>
+						<article class="article-card">
+							<h3><a href="/blog/nettoyer-desodoriser-appartement-avec-chat/">Nettoyer sans risque</a></h3>
+							<p>Une routine pour la litière, les textiles, les poils et les odeurs.</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="sources" aria-labelledby="sources">
+					<h2 id="sources">Sources de référence</h2>
+					<ul>
+						<li><a href="https://catvets.com/wp-content/uploads/2025/02/FelineVMA-House-Soiling_PrintFormat.pdf" rel="noopener noreferrer">Feline Veterinary Medical Association — Feline House-Soiling</a></li>
+						<li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease" rel="noopener noreferrer">Cornell Feline Health Center — Feline Lower Urinary Tract Disease</a></li>
+					</ul>
+				</section>
+
+				<EditorialCard />
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
